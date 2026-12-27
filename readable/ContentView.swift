@@ -1,24 +1,17 @@
-//
-//  ContentView.swift
-//  readable
-//
-//  Created by Alexandre Tonin on 27/12/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+    @Environment(AppState.self) private var appState
 
-#Preview {
-    ContentView()
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+
+            if let book = appState.openBook {
+                ReaderView(record: book)
+            } else {
+                LibraryView()
+            }
+        }
+    }
 }
